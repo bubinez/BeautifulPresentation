@@ -19,6 +19,7 @@ import {
   MessageCircle
 } from "lucide-react";
 import bgImage from "@assets/generated_images/dark_cyber_aesthetic_background_with_neon_gradients.png";
+import profilePhoto from "@assets/photo_2025-11-19_18-16-52_1763625426077.jpg";
 
 // --- Components for different slide types ---
 
@@ -66,19 +67,28 @@ const CoverSlide = ({ slide }: { slide: any }) => (
 const ProfileSlide = ({ slide }: { slide: any }) => (
   <div className="flex flex-col md:flex-row items-center justify-center h-full gap-12 p-8">
     <div className="w-full md:w-1/2 space-y-6">
-      <h2 className="text-4xl font-bold text-primary mb-8">{slide.title}</h2>
-      <div className="space-y-4 text-lg">
-        <div className="p-4 bg-white/5 rounded-lg border border-white/10 backdrop-blur-sm">
-          <span className="text-primary font-mono text-sm block mb-1">Role</span>
-          <span className="text-2xl font-semibold">{slide.data.role}</span>
+      <div className="flex items-center gap-6 mb-4">
+        <div className="w-28 h-28 md:w-32 md:h-32 shrink-0 rounded-full overflow-hidden border-2 border-primary/50 shadow-[0_0_20px_-5px_var(--color-primary)]">
+           <img src={profilePhoto} alt="Speaker" className="w-full h-full object-cover" />
         </div>
+        <div>
+           <h2 className="text-4xl font-bold text-primary">{slide.title}</h2>
+           <p className="text-xl text-muted-foreground mt-2">{slide.data.role}</p>
+        </div>
+      </div>
+      
+      <div className="space-y-4 text-lg">
         <div className="p-4 bg-white/5 rounded-lg border border-white/10 backdrop-blur-sm">
           <span className="text-primary font-mono text-sm block mb-1">Stats</span>
           <span>{slide.data.experience}</span>
         </div>
         <div className="p-4 bg-white/5 rounded-lg border border-white/10 backdrop-blur-sm">
+          <span className="text-primary font-mono text-sm block mb-1">Background</span>
+          <span className="text-sm md:text-base">{slide.data.background}</span>
+        </div>
+        <div className="p-4 bg-white/5 rounded-lg border border-white/10 backdrop-blur-sm">
           <span className="text-primary font-mono text-sm block mb-1">History</span>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
             {slide.data.companies.map((c: string) => (
               <span key={c} className="px-2 py-1 bg-white/10 rounded text-sm">{c}</span>
             ))}
