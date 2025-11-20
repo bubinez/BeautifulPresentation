@@ -18,6 +18,7 @@ import {
   Bot,
   MessageCircle
 } from "lucide-react";
+import QRCode from "react-qr-code";
 import bgImage from "@assets/generated_images/dark_cyber_aesthetic_background_with_neon_gradients.png";
 import profilePhoto from "@assets/photo_2025-11-19_18-16-52_1763625426077.jpg";
 
@@ -313,20 +314,33 @@ const BigTextSlide = ({ slide }: { slide: any }) => (
 const ContactSlide = ({ slide }: { slide: any }) => (
   <div className="h-full flex flex-col items-center justify-center p-8 text-center">
     <h2 className="text-6xl font-bold mb-16">{slide.title}</h2>
-    <div className="grid gap-8 w-full max-w-2xl">
-      {slide.links.map((link: any, i: number) => (
-        <motion.a
-          key={i}
-          href={link.value.includes("http") ? `https://${link.value}` : "#"}
-          initial={{ x: -50, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: i * 0.1 }}
-          className="flex items-center justify-between p-6 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 hover:border-primary/50 transition-all group"
-        >
-          <span className="text-xl text-muted-foreground group-hover:text-white transition-colors">{link.label}</span>
-          <span className="text-2xl font-mono font-bold text-primary">{link.value}</span>
-        </motion.a>
-      ))}
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
+      {slide.links.map((link: any, i: number) => {
+        const url = link.value.includes("http") ? link.value : `https://${link.value}`;
+        return (
+          <motion.div
+             key={i}
+             initial={{ y: 20, opacity: 0 }}
+             animate={{ y: 0, opacity: 1 }}
+             transition={{ delay: i * 0.1 }}
+             className="flex flex-col items-center gap-6 p-6 bg-white/5 border border-white/10 rounded-2xl hover:bg-white/10 hover:border-primary/50 transition-all group"
+          >
+            <div className="bg-white p-4 rounded-xl">
+              <QRCode value={url} size={150} />
+            </div>
+            <div className="text-center">
+               <span className="block text-lg text-muted-foreground mb-1">{link.label}</span>
+               <a 
+                 href={url} 
+                 target="_blank" 
+                 className="text-xl font-mono font-bold text-primary hover:underline"
+               >
+                 {link.value}
+               </a>
+            </div>
+          </motion.div>
+        )
+      })}
     </div>
   </div>
 );
