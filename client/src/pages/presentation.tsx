@@ -316,7 +316,12 @@ const ContactSlide = ({ slide }: { slide: any }) => (
     <h2 className="text-6xl font-bold mb-16">{slide.title}</h2>
     <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl">
       {slide.links.map((link: any, i: number) => {
-        const url = link.value.includes("http") ? link.value : `https://${link.value}`;
+        let url = link.value;
+        if (link.value.startsWith('@')) {
+            url = `https://t.me/${link.value.substring(1)}`;
+        } else if (!link.value.includes("http")) {
+            url = `https://${link.value}`;
+        }
         return (
           <motion.div
              key={i}
