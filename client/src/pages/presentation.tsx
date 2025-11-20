@@ -67,8 +67,8 @@ const CoverSlide = ({ slide }: { slide: any }) => (
 const ProfileSlide = ({ slide }: { slide: any }) => (
   <div className="flex flex-col md:flex-row items-center justify-center h-full gap-12 p-8">
     <div className="w-full md:w-1/2 space-y-6">
-      <div className="flex items-center gap-6 mb-4">
-        <div className="w-28 h-28 md:w-32 md:h-32 shrink-0 rounded-full overflow-hidden border-2 border-primary/50 shadow-[0_0_20px_-5px_var(--color-primary)]">
+      <div className="flex items-center gap-8 mb-6">
+        <div className="w-40 md:w-52 aspect-[4/5] shrink-0 rounded-2xl overflow-hidden border-2 border-primary/50 shadow-[0_0_20px_-5px_var(--color-primary)]">
            <img src={profilePhoto} alt="Speaker" className="w-full h-full object-cover" />
         </div>
         <div>
